@@ -1,0 +1,713 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Project AquaGrid: Interactive Infographic</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 320px;
+            max-height: 400px;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 380px;
+            }
+        }
+        .stat-card {
+            background-color: #004e92;
+            color: #ade8f4;
+        }
+        .stat-number {
+            font-size: 3rem;
+            font-weight: 700;
+            line-height: 1;
+        }
+        .section-title {
+            color: #000428;
+        }
+        .section-subtitle {
+            color: #4286f4;
+        }
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -2.6rem;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background-color: #4286f4;
+            border: 4px solid #ade8f4;
+        }
+        .timeline-line {
+            position: absolute;
+            left: -2.1rem;
+            top: 0;
+            bottom: 0;
+            width: 4px;
+            background-color: #ade8f4;
+        }
+        .gemini-feature-card {
+            background-color: #f0f9ff;
+            border-left: 5px solid #4286f4;
+        }
+        .gemini-button {
+            background-color: #004e92;
+            color: white;
+            transition: background-color 0.3s;
+        }
+        .gemini-button:hover {
+            background-color: #003a6a;
+        }
+        .loader {
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid #4286f4;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-700">
+
+    <div id="loading-modal" class="fixed inset-0 bg-black bg-opacity-50 z-50 flex items-center justify-center hidden">
+        <div class="bg-white p-8 rounded-lg shadow-xl text-center">
+            <div class="loader mx-auto"></div>
+            <p class="mt-4 text-lg font-semibold text-gray-700">Generating Response...</p>
+        </div>
+    </div>
+
+    <header class="bg-gradient-to-r from-[#000428] to-[#004e92] text-white text-center py-20 px-4">
+        <h1 class="text-4xl md:text-6xl font-bold mb-4">Project AquaGrid</h1>
+        <p class="text-xl md:text-2xl text-[#ade8f4] max-w-3xl mx-auto">Delivering clean, affordable, and climate-resilient drinking water to the coastal communities of Bangladesh.</p>
+        <div class="mt-12 text-center">
+            <div class="inline-block bg-white text-[#004e92] rounded-lg shadow-2xl p-6">
+                <p class="text-2xl font-semibold">Projected Beneficiaries by Year 5</p>
+                <p class="stat-number text-6xl mt-2">250,000</p>
+            </div>
+        </div>
+    </header>
+
+    <main class="container mx-auto p-4 md:p-8">
+        
+        <section id="gemini-impact" class="my-16">
+            <div class="gemini-feature-card p-8 rounded-lg shadow-md">
+                <h2 class="text-3xl md:text-4xl font-bold section-title text-center">✨ Explore Your Impact</h2>
+                <p class="text-lg md:text-xl section-subtitle mt-2 mb-8 text-center max-w-3xl mx-auto">Use our AI-powered forecaster to see how your contribution can change lives. Adjust the slider to select the number of kiosks and generate a real-time impact summary.</p>
+                
+                <div class="max-w-2xl mx-auto">
+                    <div class="flex items-center justify-between mb-4">
+                        <label for="kiosk-slider" class="font-bold text-lg text-[#004e92]">Number of Kiosks:</label>
+                        <span id="kiosk-count" class="text-2xl font-bold text-white bg-[#004e92] px-4 py-1 rounded-full">50</span>
+                    </div>
+                    <input id="kiosk-slider" type="range" min="1" max="500" value="50" class="w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer">
+                    
+                    <button id="generate-impact-btn" class="gemini-button w-full mt-6 py-3 px-6 rounded-lg font-bold text-lg shadow-md">Generate Impact Forecast</button>
+                    
+                    <div id="impact-result-container" class="mt-6 p-6 bg-white rounded-lg shadow-inner min-h-[100px] text-gray-800 hidden">
+                        <p id="impact-result" class="text-md"></p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <section id="crisis" class="my-16 text-center">
+            <h2 class="text-3xl md:text-4xl font-bold section-title">A Deepening Water Crisis</h2>
+            <p class="text-lg md:text-xl section-subtitle mt-2 mb-12 max-w-3xl mx-auto">Millions in coastal Bangladesh lack access to safe drinking water due to rising salinity, spending hours daily on a life-threatening necessity.</p>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <div class="stat-card p-6 rounded-lg shadow-lg">
+                    <p class="stat-number">3.2M</p>
+                    <p class="mt-2 text-lg font-semibold">People Affected in Khulna Alone</p>
+                </div>
+                <div class="stat-card p-6 rounded-lg shadow-lg">
+                    <p class="stat-number">110</p>
+                    <p class="mt-2 text-lg font-semibold">Minutes Per Day Collecting Water</p>
+                </div>
+                <div class="stat-card p-6 rounded-lg shadow-lg">
+                    <p class="stat-number">30%</p>
+                    <p class="mt-2 text-lg font-semibold">Lowest Safe Water Access (Bhola)</p>
+                </div>
+                <div class="stat-card p-6 rounded-lg shadow-lg">
+                    <p class="stat-number">12.5ppt</p>
+                    <p class="mt-2 text-lg font-semibold">Highest Salinity Level (Satkhira)</p>
+                </div>
+            </div>
+            <div class="mt-12 bg-white p-6 rounded-lg shadow-md">
+                <h3 class="text-2xl font-bold section-title mb-4">Water Quality Transformation</h3>
+                <p class="max-w-2xl mx-auto mb-6">AquaGrid's multi-stage filtration technology drastically purifies contaminated groundwater, making it safe and potable, far exceeding WHO standards.</p>
+                <div class="chart-container">
+                    <canvas id="waterQualityChart"></canvas>
+                </div>
+            </div>
+        </section>
+
+        <section id="solution" class="my-16">
+            <h2 class="text-3xl md:text-4xl font-bold section-title text-center">The AquaGrid Kiosk: A Turnkey Solution</h2>
+            <p class="text-lg md:text-xl section-subtitle mt-2 mb-12 text-center max-w-3xl mx-auto">Each solar-powered kiosk is a self-contained, climate-resilient water purification and distribution center.</p>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+                <div class="bg-white p-6 rounded-lg shadow-md">
+                    <h3 class="text-2xl font-bold section-title mb-4">Kiosk CapEx Breakdown (BDT 280,000)</h3>
+                    <div class="chart-container h-80">
+                        <canvas id="capexChart"></canvas>
+                    </div>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow-md">
+                    <h3 class="text-2xl font-bold section-title mb-4">Technology Flow</h3>
+                    <div class="space-y-4">
+                         <div class="flex items-center p-4 bg-gray-100 rounded-lg"><span class="text-2xl mr-4">☀️</span><div><h4 class="font-bold text-lg">Solar Power System</h4><p>500W panels and 200Ah battery for 24/7 off-grid operation.</p></div></div>
+                         <div class="flex items-center p-4 bg-gray-100 rounded-lg"><span class="text-2xl mr-4">💧</span><div><h4 class="font-bold text-lg">Multi-Stage Filtration</h4><p>Removes salinity, bacteria, and contaminants to produce pure water.</p></div></div>
+                         <div class="flex items-center p-4 bg-gray-100 rounded-lg"><span class="text-2xl mr-4">📡</span><div><h4 class="font-bold text-lg">IoT & Cloud Monitoring</h4><p>8 real-time sensors ensure water quality and system health.</p></div></div>
+                         <div class="flex items-center p-4 bg-gray-100 rounded-lg"><span class="text-2xl mr-4">💳</span><div><h4 class="font-bold text-lg">PAYGO Payment System</h4><p>Affordable, pre-paid access via a simple digital interface.</p></div></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="advantage" class="my-16">
+            <h2 class="text-3xl md:text-4xl font-bold section-title text-center">The AquaGrid Advantage</h2>
+            <p class="text-lg md:text-xl section-subtitle mt-2 mb-12 text-center max-w-3xl mx-auto">AquaGrid dramatically outperforms existing water sources on cost, quality, reliability, and climate resilience.</p>
+            <div class="bg-white p-6 rounded-lg shadow-md">
+                 <div class="chart-container max-w-2xl">
+                    <canvas id="competitiveRadarChart"></canvas>
+                </div>
+            </div>
+        </section>
+
+        <section id="financials" class="my-16">
+            <h2 class="text-3xl md:text-4xl font-bold section-title text-center">A Sustainable Financial Model</h2>
+            <p class="text-lg md:text-xl section-subtitle mt-2 mb-12 text-center max-w-3xl mx-auto">A blended finance strategy and strong unit economics ensure long-term viability and scalability, with profitability projected for Year 3.</p>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div class="bg-white p-6 rounded-lg shadow-md">
+                    <h3 class="text-2xl font-bold section-title mb-4">Diverse Funding Sources</h3>
+                    <div class="chart-container h-80">
+                        <canvas id="fundingChart"></canvas>
+                    </div>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow-md">
+                    <h3 class="text-2xl font-bold section-title mb-4">5-Year Financial Projections</h3>
+                     <div class="chart-container h-80">
+                        <canvas id="projectionsChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="scaling" class="my-16">
+             <h2 class="text-3xl md:text-4xl font-bold section-title text-center">Phased Deployment & Scaling</h2>
+            <p class="text-lg md:text-xl section-subtitle mt-2 mb-12 text-center max-w-3xl mx-auto">From a focused pilot to a national franchise model, our 5-year roadmap ensures strategic and impactful growth.</p>
+            <div class="bg-white p-6 rounded-lg shadow-md mb-8">
+                 <h3 class="text-2xl font-bold section-title mb-8 text-center">5-Year Deployment Roadmap</h3>
+                <div class="relative pl-12">
+                    <div class="timeline-line"></div>
+                    <div class="mb-8 relative timeline-item">
+                        <h4 class="font-bold text-xl text-[#004e92]">Pilot (Months 1-12)</h4>
+                        <p class="text-gray-600">Deploy 12 kiosks, prove model, gather data.</p>
+                    </div>
+                    <div class="mb-8 relative timeline-item">
+                        <h4 class="font-bold text-xl text-[#004e92]">Regional Expansion (Months 13-24)</h4>
+                        <p class="text-gray-600">Scale to 50 kiosks in high-priority districts.</p>
+                    </div>
+                    <div class="mb-8 relative timeline-item">
+                        <h4 class="font-bold text-xl text-[#004e92]">National Scale (Months 25-36)</h4>
+                        <p class="text-gray-600">Expand to 150 kiosks across 12 districts.</p>
+                    </div>
+                    <div class="mb-8 relative timeline-item">
+                        <h4 class="font-bold text-xl text-[#004e92]">Franchise Launch (Months 37-48)</h4>
+                        <p class="text-gray-600">Reach 300 kiosks by empowering local entrepreneurs.</p>
+                    </div>
+                    <div class="relative timeline-item">
+                        <h4 class="font-bold text-xl text-[#004e92]">Export Model (Months 49-60)</h4>
+                        <p class="text-gray-600">Adapt and deploy 500+ kiosks in similar global contexts.</p>
+                    </div>
+                </div>
+            </div>
+             <div class="bg-white p-6 rounded-lg shadow-md">
+                <h3 class="text-2xl font-bold section-title mb-4 text-center">Geographic Rollout Priority</h3>
+                <div class="chart-container">
+                    <canvas id="deploymentChart"></canvas>
+                </div>
+            </div>
+        </section>
+
+        <section id="gemini-localize" class="my-16">
+            <div class="gemini-feature-card p-8 rounded-lg shadow-md">
+                <h2 class="text-3xl md:text-4xl font-bold section-title text-center">✨ Localized Impact Analysis</h2>
+                <p class="text-lg md:text-xl section-subtitle mt-2 mb-8 text-center max-w-3xl mx-auto">Select a district to see a custom analysis of the local water crisis and how AquaGrid's deployment is tailored to address it.</p>
+        
+                <div class="max-w-2xl mx-auto">
+                    <label for="district-select" class="font-bold text-lg text-[#004e92] mb-2 block">Select a Target District:</label>
+                    <select id="district-select" class="w-full p-3 border border-gray-300 rounded-lg shadow-sm focus:ring-2 focus:ring-[#4286f4]">
+                        <option value="Satkhira">Satkhira</option>
+                        <option value="Khulna">Khulna</option>
+                        <option value="Bagerhat">Bagerhat</option>
+                        <option value="Bhola">Bhola</option>
+                        <option value="Pirojpur">Pirojpur</option>
+                        <option value="Patuakhali">Patuakhali</option>
+                        <option value="Barguna">Barguna</option>
+                    </select>
+        
+                    <button id="generate-analysis-btn" class="gemini-button w-full mt-6 py-3 px-6 rounded-lg font-bold text-lg shadow-md">Generate Local Analysis</button>
+        
+                    <div id="analysis-result-container" class="mt-6 p-6 bg-white rounded-lg shadow-inner min-h-[100px] text-gray-800 hidden">
+                        <p id="analysis-result" class="text-md"></p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="impact" class="my-16">
+            <h2 class="text-3xl md:text-4xl font-bold section-title text-center">Transformative Community Impact</h2>
+            <p class="text-lg md:text-xl section-subtitle mt-2 mb-12 text-center max-w-3xl mx-auto">Our success is measured by tangible improvements in health, gender equality, economic stability, and environmental sustainability.</p>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div class="bg-white p-6 rounded-lg shadow-md">
+                    <h3 class="text-2xl font-bold section-title mb-4">Key Impact Metrics (Year 5 Targets)</h3>
+                    <div class="chart-container">
+                        <canvas id="impactMetricsChart"></canvas>
+                    </div>
+                </div>
+                 <div class="bg-white p-6 rounded-lg shadow-md">
+                    <h3 class="text-2xl font-bold section-title mb-4">Primary SDG Alignment</h3>
+                    <ul class="space-y-4 text-lg">
+                        <li class="flex items-center"><span class="text-4xl mr-4">💧</span> <div><span class="font-bold">SDG 6:</span> Clean Water & Sanitation<span class="ml-2 inline-block bg-[#ade8f4] text-[#004e92] text-sm font-bold px-2 py-1 rounded-full">Score: 98</span></div></li>
+                        <li class="flex items-center"><span class="text-4xl mr-4">🌿</span> <div><span class="font-bold">SDG 13:</span> Climate Action<span class="ml-2 inline-block bg-[#ade8f4] text-[#004e92] text-sm font-bold px-2 py-1 rounded-full">Score: 92</span></div></li>
+                        <li class="flex items-center"><span class="text-4xl mr-4">♀️</span> <div><span class="font-bold">SDG 5:</span> Gender Equality<span class="ml-2 inline-block bg-[#ade8f4] text-[#004e92] text-sm font-bold px-2 py-1 rounded-full">Score: 90</span></div></li>
+                    </ul>
+                     <p class="mt-8 text-md">AquaGrid directly addresses critical shortfalls, aiming to double safe water access in target regions from 45% to 90% in 5 years.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="gemini-partner" class="my-16">
+             <div class="gemini-feature-card p-8 rounded-lg shadow-md">
+                <h2 class="text-3xl md:text-4xl font-bold section-title text-center">✨ Partner With Us</h2>
+                <p class="text-lg md:text-xl section-subtitle mt-2 mb-8 text-center max-w-3xl mx-auto">Interested in joining our mission? Select your organization type and let our AI assistant draft a personalized outreach email for you.</p>
+
+                <div class="max-w-2xl mx-auto">
+                    <label for="stakeholder-type" class="font-bold text-lg text-[#004e92] mb-2 block">Select Your Stakeholder Type:</label>
+                    <select id="stakeholder-type" class="w-full p-3 border border-gray-300 rounded-lg shadow-sm focus:ring-2 focus:ring-[#4286f4]">
+                        <option value="Impact Investor">Impact Investor</option>
+                        <option value="NGO Partner">NGO Partner</option>
+                        <option value="Corporate CSR Program">Corporate CSR Program</option>
+                    </select>
+
+                    <button id="generate-email-btn" class="gemini-button w-full mt-6 py-3 px-6 rounded-lg font-bold text-lg shadow-md">Draft Outreach Email</button>
+
+                    <div id="email-result-container" class="mt-6 bg-white rounded-lg shadow-inner hidden">
+                         <textarea id="email-result" class="w-full h-64 p-4 border-0 rounded-t-lg resize-none text-gray-800" readonly></textarea>
+                         <button id="copy-email-btn" class="w-full bg-gray-200 text-gray-700 font-bold py-2 rounded-b-lg hover:bg-gray-300 transition">Copy to Clipboard</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+    </main>
+
+    <footer class="bg-gradient-to-r from-[#000428] to-[#004e92] text-white text-center py-10">
+        <p class="font-bold text-xl">Project AquaGrid</p>
+        <p class="text-md text-[#ade8f4]">Clean Water, Resilient Communities, Sustainable Future.</p>
+    </footer>
+
+<script>
+    const primaryColor = '#4286f4';
+    const secondaryColor = '#004e92';
+    const tertiaryColor = '#ade8f4';
+    const darkColor = '#000428';
+    
+    const tooltipTitleCallback = (tooltipItems) => {
+        const item = tooltipItems[0];
+        let label = item.chart.data.labels[item.dataIndex];
+        return Array.isArray(label) ? label.join(' ') : label;
+    };
+
+    const commonChartOptions = {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+            legend: {
+                position: 'bottom',
+                labels: { color: '#333' }
+            },
+            tooltip: {
+                callbacks: { title: tooltipTitleCallback }
+            }
+        }
+    };
+
+    function createWaterQualityChart() {
+        const ctx = document.getElementById('waterQualityChart').getContext('2d');
+        new Chart(ctx, {
+            type: 'bar',
+            data: {
+                labels: ['TDS (ppm)', 'Salinity (ppt)', ['Bacteria Count', '(CFU/100ml)'], 'Turbidity (NTU)'],
+                datasets: [{
+                    label: 'Before AquaGrid',
+                    data: [2200, 8.5, 850, 25],
+                    backgroundColor: '#d32f2f',
+                    borderColor: '#c62828',
+                    borderWidth: 1
+                }, {
+                    label: 'After AquaGrid',
+                    data: [120, 0.1, 0, 0.5],
+                    backgroundColor: primaryColor,
+                    borderColor: secondaryColor,
+                    borderWidth: 1
+                }, {
+                    label: 'WHO Standard',
+                    data: [500, 1.0, 0, 5.0],
+                    backgroundColor: '#cccccc',
+                    borderColor: '#999999',
+                    borderWidth: 1
+                }]
+            },
+            options: { ...commonChartOptions,
+                scales: {
+                    y: {
+                        type: 'logarithmic',
+                        title: { display: true, text: 'Value (Log Scale)' }
+                    }
+                }
+            }
+        });
+    }
+
+    function createCapexChart() {
+        const ctx = document.getElementById('capexChart').getContext('2d');
+        new Chart(ctx, {
+            type: 'doughnut',
+            data: {
+                labels: [['Materials', '(bamboo, HDPE)'], ['Solar panels', '& battery'], ['IoT sensors &', 'PAYGO interface'], 'Installation labor'],
+                datasets: [{
+                    data: [180000, 40000, 35000, 25000],
+                    backgroundColor: [primaryColor, secondaryColor, tertiaryColor, darkColor],
+                    borderColor: '#fff',
+                    borderWidth: 2
+                }]
+            },
+            options: { ...commonChartOptions,
+                 plugins: { ...commonChartOptions.plugins, legend: { position: 'right' } }
+            }
+        });
+    }
+
+    function createCompetitiveRadarChart() {
+        const ctx = document.getElementById('competitiveRadarChart').getContext('2d');
+        new Chart(ctx, {
+            type: 'radar',
+            data: {
+                labels: ['Water Quality', 'Climate Resilience', 'Community Ownership', 'Scalability', 'Affordability'],
+                datasets: [{
+                    label: 'AquaGrid',
+                    data: [9.5, 9.5, 9.0, 9.0, 8.5],
+                    backgroundColor: 'rgba(66, 134, 244, 0.2)',
+                    borderColor: primaryColor,
+                    pointBackgroundColor: primaryColor,
+                    pointBorderColor: '#fff',
+                    pointHoverBackgroundColor: '#fff',
+                    pointHoverBorderColor: primaryColor
+                }, {
+                    label: 'Traditional Methods',
+                    data: [3.5, 2.25, 7.5, 4.5, 10],
+                    backgroundColor: 'rgba(211, 47, 47, 0.2)',
+                    borderColor: '#d32f2f',
+                    pointBackgroundColor: '#d32f2f',
+                    pointBorderColor: '#fff',
+                    pointHoverBackgroundColor: '#fff',
+                    pointHoverBorderColor: '#d32f2f'
+                }]
+            },
+            options: { ...commonChartOptions,
+                scales: {
+                    r: {
+                        angleLines: { color: 'rgba(0, 0, 0, 0.1)' },
+                        grid: { color: 'rgba(0, 0, 0, 0.1)' },
+                        pointLabels: { font: { size: 12 }, color: '#333' },
+                        suggestedMin: 0,
+                        suggestedMax: 10
+                    }
+                }
+            }
+        });
+    }
+
+    function createFundingChart() {
+        const ctx = document.getElementById('fundingChart').getContext('2d');
+        new Chart(ctx, {
+            type: 'pie',
+            data: {
+                labels: [['Development', 'Bank Loans'], 'User Revenue', 'Impact Investment', ['Government', 'Budget'], 'Corporate CSR', ['Community', 'Contribution'], 'Grants'],
+                datasets: [{
+                    data: [35, 20, 16, 12, 9, 5, 3],
+                    backgroundColor: [secondaryColor, primaryColor, '#64b5f6', '#90caf9', tertiaryColor, '#e3f2fd', darkColor],
+                    borderColor: '#fff',
+                    borderWidth: 2
+                }]
+            },
+            options: { ...commonChartOptions,
+                plugins: { ...commonChartOptions.plugins, legend: { position: 'right' } }
+            }
+        });
+    }
+
+    function createProjectionsChart() {
+        const ctx = document.getElementById('projectionsChart').getContext('2d');
+        new Chart(ctx, {
+            type: 'bar',
+            data: {
+                labels: ['Year 1', 'Year 2', 'Year 3', 'Year 4', 'Year 5'],
+                datasets: [{
+                    label: 'Revenue (BDT Crore)',
+                    data: [1.8, 8.0, 25.0, 55.0, 95.0],
+                    backgroundColor: primaryColor
+                }, {
+                    label: 'Cumulative Profit (BDT Crore)',
+                    data: [-2.2, -3.8, 2.0, 10.0, 28.0],
+                    borderColor: secondaryColor,
+                    backgroundColor: secondaryColor,
+                    type: 'line',
+                    fill: false,
+                    tension: 0.1
+                }]
+            },
+            options: { ...commonChartOptions,
+                scales: {
+                    y: {
+                        beginAtZero: false,
+                        title: { display: true, text: 'Amount (BDT Crore)' }
+                    }
+                }
+            }
+        });
+    }
+
+    function createDeploymentChart() {
+        const ctx = document.getElementById('deploymentChart').getContext('2d');
+        new Chart(ctx, {
+            type: 'bar',
+            data: {
+                labels: ['Satkhira', 'Khulna', 'Bagerhat', 'Bhola', 'Pirojpur', 'Patuakhali', 'Barguna', 'Jhalokathi'],
+                datasets: [{
+                    label: 'Phase 1 Units',
+                    data: [3, 4, 2, 2, 1, 0, 0, 0],
+                    backgroundColor: darkColor,
+                }, {
+                    label: 'Phase 2 Units',
+                    data: [12, 15, 8, 6, 5, 3, 1, 0],
+                    backgroundColor: secondaryColor,
+                }, {
+                    label: 'Phase 3 Units',
+                    data: [25, 30, 20, 18, 15, 15, 12, 15],
+                    backgroundColor: primaryColor,
+                }]
+            },
+            options: { ...commonChartOptions,
+                scales: {
+                    x: { stacked: true },
+                    y: { stacked: true, title: { display: true, text: 'Number of Kiosks' } }
+                }
+            }
+        });
+    }
+    
+    function createImpactMetricsChart() {
+        const ctx = document.getElementById('impactMetricsChart').getContext('2d');
+        new Chart(ctx, {
+            type: 'bar',
+            data: {
+                labels: [['Waterborne Disease', 'Reduction (%)'], ['Women\'s Time', 'Saved (hrs/day)'], ['Household Savings', '(BDT/month)'], ['CO2 Emissions', 'Avoided (kg/yr)']],
+                datasets: [{
+                    label: 'Year 5 Target',
+                    data: [65.0, 1.5, 250, 3000],
+                    backgroundColor: primaryColor,
+                    borderColor: secondaryColor,
+                    borderWidth: 1
+                }]
+            },
+            options: { ...commonChartOptions,
+                indexAxis: 'y',
+                 plugins: {
+                    legend: { display: false }
+                }
+            }
+        });
+    }
+    
+    const loadingModal = document.getElementById('loading-modal');
+
+    async function callGeminiAPI(prompt, systemInstruction) {
+        loadingModal.classList.remove('hidden');
+        const apiKey = "";
+        const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-09-2025:generateContent?key=${apiKey}`;
+        
+        const payload = {
+            contents: [{ parts: [{ text: prompt }] }],
+            systemInstruction: { parts: [{ text: systemInstruction }] }
+        };
+
+        try {
+            const response = await fetch(apiUrl, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(payload)
+            });
+
+            if (!response.ok) {
+                throw new Error(`API call failed with status: ${response.status}`);
+            }
+
+            const result = await response.json();
+            const text = result.candidates?.[0]?.content?.parts?.[0]?.text;
+            
+            if (text) {
+                return text;
+            } else {
+                return "Sorry, I couldn't generate a response. Please try again.";
+            }
+        } catch (error) {
+            return `An error occurred: ${error.message}`;
+        } finally {
+            loadingModal.classList.add('hidden');
+        }
+    }
+
+    function setupImpactForecaster() {
+        const slider = document.getElementById('kiosk-slider');
+        const count = document.getElementById('kiosk-count');
+        const button = document.getElementById('generate-impact-btn');
+        const resultContainer = document.getElementById('impact-result-container');
+        const resultP = document.getElementById('impact-result');
+
+        slider.addEventListener('input', () => {
+            count.textContent = slider.value;
+        });
+
+        button.addEventListener('click', async () => {
+            const numKiosks = slider.value;
+            const systemPrompt = "You are an impact analyst for a social enterprise. Your task is to write a concise, compelling, and optimistic single-paragraph summary of the potential impact of deploying a certain number of water purification kiosks. Use the provided data to make your summary concrete and data-driven. Do not use markdown formatting.";
+            const userPrompt = `
+                Based on the following data for a single AquaGrid water kiosk:
+                - Beneficiaries served: 500 people
+                - Annual revenue: BDT 1,690,000
+                - Jobs created: 3.5
+                - Annual CO2 emissions avoided: 3,000 kg
+                - Annual reduction in waterborne diseases in its community: 65% target
+                - Daily time saved by women: 1.5 hours
+
+                Generate a single-paragraph impact forecast for deploying ${numKiosks} kiosks. Weave the calculated numbers into a smooth, narrative paragraph. For example, instead of just listing numbers, say things like "empowering over [calculated beneficiaries] individuals with clean water" or "injecting [calculated revenue] into local economies."
+            `;
+            
+            resultContainer.classList.remove('hidden');
+            resultP.textContent = 'Generating...';
+            const response = await callGeminiAPI(userPrompt, systemPrompt);
+            resultP.textContent = response;
+        });
+    }
+
+    function setupPartnerOutreach() {
+        const select = document.getElementById('stakeholder-type');
+        const button = document.getElementById('generate-email-btn');
+        const resultContainer = document.getElementById('email-result-container');
+        const resultTextarea = document.getElementById('email-result');
+        const copyBtn = document.getElementById('copy-email-btn');
+
+        button.addEventListener('click', async () => {
+            const stakeholder = select.value;
+            const projectSummary = `Project AquaGrid deploys solar-powered, IoT-enabled water purification kiosks in coastal Bangladesh to combat freshwater scarcity. It uses a PAYGO model, is financially sustainable (profitable by Year 3), and aims to serve 250,000 people in 5 years. It has a strong social and environmental impact, significantly reducing waterborne diseases, saving women time, creating jobs, and aligning with SDGs 5, 6, and 13.`;
+            const systemPrompt = "You are an expert partnership manager for Project AquaGrid. Your goal is to draft a persuasive and concise outreach email to a potential partner. The email should be tailored to the partner's specific interests. Do not use markdown formatting.";
+            const userPrompt = `
+                Here is a summary of Project AquaGrid: ${projectSummary}
+                Draft a professional outreach email to a potential partner of the type: "${stakeholder}".
+
+                - If the stakeholder is an 'Impact Investor', focus on the sustainable financial model, profitability by Year 3, strong unit economics, scalability (franchise model), and measurable ROI in both financial and social terms (mentioning key metrics like 250,000 beneficiaries).
+                - If the stakeholder is an 'NGO Partner', focus on the deep alignment with SDGs (especially SDG 6, 5, and 13), the community-centric model, empowering women, the dramatic health improvements (65% reduction in waterborne diseases), and the potential for collaboration on the ground for deployment and training.
+                - If the stakeholder is a 'Corporate CSR Program', highlight the tangible, brand-enhancing impact, the carbon emissions reduction (3,000 kg per kiosk), job creation, and the clear, measurable outcomes that can be reported in CSR reports.
+
+                The email should have a clear subject line, a brief introduction, a body that highlights these key points, and a clear call to action to schedule a meeting.
+            `;
+            resultContainer.classList.remove('hidden');
+            resultTextarea.value = 'Generating...';
+            const response = await callGeminiAPI(userPrompt, systemPrompt);
+            resultTextarea.value = response;
+        });
+
+        copyBtn.addEventListener('click', () => {
+            resultTextarea.select();
+            document.execCommand('copy');
+            copyBtn.textContent = 'Copied!';
+            setTimeout(() => { copyBtn.textContent = 'Copy to Clipboard'; }, 2000);
+        });
+    }
+
+    function setupLocalAnalysis() {
+        const districtData = {
+            'Satkhira': { pop: 2.8, salinity: 12.5, access: 32, time: 95, units: [3, 12, 25] },
+            'Khulna': { pop: 3.2, salinity: 8.3, access: 38, time: 88, units: [4, 15, 30] },
+            'Bagerhat': { pop: 2.1, salinity: 10.2, access: 35, time: 102, units: [2, 8, 20] },
+            'Bhola': { pop: 2.4, salinity: 9.1, access: 30, time: 110, units: [2, 6, 18] },
+            'Pirojpur': { pop: 1.5, salinity: 6.8, access: 42, time: 85, units: [1, 5, 15] },
+            'Patuakhali': { pop: 1.8, salinity: 5.9, access: 45, time: 82, units: [0, 3, 15] },
+            'Barguna': { pop: 1.3, salinity: 7.5, access: 40, time: 90, units: [0, 1, 12] }
+        };
+        const select = document.getElementById('district-select');
+        const button = document.getElementById('generate-analysis-btn');
+        const resultContainer = document.getElementById('analysis-result-container');
+        const resultP = document.getElementById('analysis-result');
+
+        button.addEventListener('click', async () => {
+            const districtName = select.value;
+            const data = districtData[districtName];
+            const totalUnits = data.units.reduce((a, b) => a + b, 0);
+
+            const systemPrompt = "You are a project development analyst for Project AquaGrid. Your task is to write a compelling, data-driven paragraph that explains why the project's intervention is critically needed in a specific district. The tone should be professional, urgent, and solution-oriented. Do not use markdown formatting.";
+            const userPrompt = `
+                Using the following data for the district of ${districtName}:
+                - Population Affected: ${data.pop} million
+                - Salinity Level: ${data.salinity} ppt
+                - Safe Water Access: Only ${data.access}%
+                - Average Daily Water Collection Time: ${data.time} minutes
+                - Planned AquaGrid Kiosks: ${totalUnits} units across three phases.
+
+                Draft a concise, single-paragraph analysis for a stakeholder briefing. Start by highlighting the severity of the water crisis in ${districtName} using the specific data points. Then, connect this problem directly to AquaGrid's planned deployment, explaining how the ${totalUnits} kiosks will be a transformative solution for the district's ${data.pop} million affected residents.
+            `;
+            
+            resultContainer.classList.remove('hidden');
+            resultP.textContent = 'Generating...';
+            const response = await callGeminiAPI(userPrompt, systemPrompt);
+            resultP.textContent = response;
+        });
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+        createWaterQualityChart();
+        createCapexChart();
+        createCompetitiveRadarChart();
+        createFundingChart();
+        createProjectionsChart();
+        createDeploymentChart();
+        createImpactMetricsChart();
+        setupImpactForecaster();
+        setupPartnerOutreach();
+        setupLocalAnalysis();
+    });
+</script>
+</body>
+</html>
