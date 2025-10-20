@@ -1,0 +1,1547 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AquaGrid Resilience Initiative - SDG 6 Challenge Submission</title>
+    <style>
+        :root {
+  /* Primitive Color Tokens */
+  --color-white: rgba(255, 255, 255, 1);
+  --color-black: rgba(0, 0, 0, 1);
+  --color-cream-50: rgba(252, 252, 249, 1);
+  --color-cream-100: rgba(255, 255, 253, 1);
+  --color-gray-200: rgba(245, 245, 245, 1);
+  --color-gray-300: rgba(167, 169, 169, 1);
+  --color-gray-400: rgba(119, 124, 124, 1);
+  --color-slate-500: rgba(98, 108, 113, 1);
+  --color-brown-600: rgba(94, 82, 64, 1);
+  --color-charcoal-700: rgba(31, 33, 33, 1);
+  --color-charcoal-800: rgba(38, 40, 40, 1);
+  --color-slate-900: rgba(19, 52, 59, 1);
+  --color-teal-300: rgba(50, 184, 198, 1);
+  --color-teal-400: rgba(45, 166, 178, 1);
+  --color-teal-500: rgba(33, 128, 141, 1);
+  --color-teal-600: rgba(29, 116, 128, 1);
+  --color-teal-700: rgba(26, 104, 115, 1);
+  --color-teal-800: rgba(41, 150, 161, 1);
+  --color-red-400: rgba(255, 84, 89, 1);
+  --color-red-500: rgba(192, 21, 47, 1);
+  --color-orange-400: rgba(230, 129, 97, 1);
+  --color-orange-500: rgba(168, 75, 47, 1);
+
+  /* RGB versions for opacity control */
+  --color-brown-600-rgb: 94, 82, 64;
+  --color-teal-500-rgb: 33, 128, 141;
+  --color-slate-900-rgb: 19, 52, 59;
+  --color-slate-500-rgb: 98, 108, 113;
+  --color-red-500-rgb: 192, 21, 47;
+  --color-red-400-rgb: 255, 84, 89;
+  --color-orange-500-rgb: 168, 75, 47;
+  --color-orange-400-rgb: 230, 129, 97;
+
+  /* Background color tokens (Light Mode) */
+  --color-bg-1: rgba(59, 130, 246, 0.08);
+  --color-bg-2: rgba(245, 158, 11, 0.08);
+  --color-bg-3: rgba(34, 197, 94, 0.08);
+  --color-bg-4: rgba(239, 68, 68, 0.08);
+  --color-bg-5: rgba(147, 51, 234, 0.08);
+  --color-bg-6: rgba(249, 115, 22, 0.08);
+  --color-bg-7: rgba(236, 72, 153, 0.08);
+  --color-bg-8: rgba(6, 182, 212, 0.08);
+
+  /* Semantic Color Tokens */
+  --color-background: var(--color-cream-50);
+  --color-surface: var(--color-cream-100);
+  --color-text: var(--color-slate-900);
+  --color-text-secondary: var(--color-slate-500);
+  --color-primary: var(--color-teal-500);
+  --color-primary-hover: var(--color-teal-600);
+  --color-primary-active: var(--color-teal-700);
+  --color-secondary: rgba(var(--color-brown-600-rgb), 0.12);
+  --color-secondary-hover: rgba(var(--color-brown-600-rgb), 0.2);
+  --color-secondary-active: rgba(var(--color-brown-600-rgb), 0.25);
+  --color-border: rgba(var(--color-brown-600-rgb), 0.2);
+  --color-btn-primary-text: var(--color-cream-50);
+  --color-card-border: rgba(var(--color-brown-600-rgb), 0.12);
+  --color-card-border-inner: rgba(var(--color-brown-600-rgb), 0.12);
+  --color-error: var(--color-red-500);
+  --color-success: var(--color-teal-500);
+  --color-warning: var(--color-orange-500);
+  --color-info: var(--color-slate-500);
+  --color-focus-ring: rgba(var(--color-teal-500-rgb), 0.4);
+  --color-select-caret: rgba(var(--color-slate-900-rgb), 0.8);
+
+  /* Typography */
+  --font-family-base: "FKGroteskNeue", "Geist", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-family-mono: "Berkeley Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --font-size-xs: 11px;
+  --font-size-sm: 12px;
+  --font-size-base: 14px;
+  --font-size-md: 14px;
+  --font-size-lg: 16px;
+  --font-size-xl: 18px;
+  --font-size-2xl: 20px;
+  --font-size-3xl: 24px;
+  --font-size-4xl: 30px;
+  --font-weight-normal: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 550;
+  --font-weight-bold: 600;
+  --line-height-tight: 1.2;
+  --line-height-normal: 1.5;
+  --letter-spacing-tight: -0.01em;
+
+  /* Spacing */
+  --space-0: 0;
+  --space-1: 1px;
+  --space-2: 2px;
+  --space-4: 4px;
+  --space-6: 6px;
+  --space-8: 8px;
+  --space-10: 10px;
+  --space-12: 12px;
+  --space-16: 16px;
+  --space-20: 20px;
+  --space-24: 24px;
+  --space-32: 32px;
+
+  /* Border Radius */
+  --radius-sm: 6px;
+  --radius-base: 8px;
+  --radius-md: 10px;
+  --radius-lg: 12px;
+  --radius-full: 9999px;
+
+  /* Shadows */
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.02);
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.04), 0 1px 2px rgba(0, 0, 0, 0.02);
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.04), 0 2px 4px -1px rgba(0, 0, 0, 0.02);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.04), 0 4px 6px -2px rgba(0, 0, 0, 0.02);
+  --shadow-inset-sm: inset 0 1px 0 rgba(255, 255, 255, 0.15), inset 0 -1px 0 rgba(0, 0, 0, 0.03);
+
+  /* Animation */
+  --duration-fast: 150ms;
+  --duration-normal: 250ms;
+  --ease-standard: cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* Layout */
+  --container-sm: 640px;
+  --container-md: 768px;
+  --container-lg: 1024px;
+  --container-xl: 1280px;
+}
+
+/* Base styles */
+html {
+  font-size: var(--font-size-base);
+  font-family: var(--font-family-base);
+  line-height: var(--line-height-normal);
+  color: var(--color-text);
+  background-color: var(--color-background);
+  -webkit-font-smoothing: antialiased;
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+}
+
+*, *::before, *::after {
+  box-sizing: inherit;
+}
+
+/* Typography */
+h1, h2, h3, h4, h5, h6 {
+  margin: 0;
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--line-height-tight);
+  color: var(--color-text);
+  letter-spacing: var(--letter-spacing-tight);
+}
+
+h1 { font-size: var(--font-size-4xl); }
+h2 { font-size: var(--font-size-3xl); }
+h3 { font-size: var(--font-size-2xl); }
+h4 { font-size: var(--font-size-xl); }
+h5 { font-size: var(--font-size-lg); }
+h6 { font-size: var(--font-size-md); }
+
+p { margin: 0 0 var(--space-16) 0; }
+
+/* Custom Styles */
+.container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 var(--space-24);
+}
+
+.section {
+  padding: var(--space-32) 0;
+  margin-bottom: var(--space-24);
+}
+
+.hero {
+  background: linear-gradient(135deg, #0077BE 0%, #00A8E8 50%, #00C9A7 100%);
+  color: white;
+  padding: 80px 0;
+  text-align: center;
+}
+
+.hero h1 {
+  font-size: 48px;
+  margin-bottom: var(--space-16);
+  color: white;
+}
+
+.hero .subtitle {
+  font-size: var(--font-size-xl);
+  margin-bottom: 40px;
+  opacity: 0.9;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: var(--space-24);
+  margin-top: 40px;
+}
+
+.stat-card {
+  background: rgba(255, 255, 255, 0.1);
+  padding: var(--space-24);
+  border-radius: var(--radius-lg);
+  text-align: center;
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.stat-number {
+  font-size: 36px;
+  font-weight: var(--font-weight-bold);
+  margin-bottom: var(--space-8);
+  color: white;
+}
+
+.stat-label {
+  font-size: var(--font-size-base);
+  opacity: 0.9;
+}
+
+.card {
+  background: var(--color-surface);
+  border-radius: var(--radius-lg);
+  padding: var(--space-24);
+  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--color-card-border);
+  margin-bottom: var(--space-16);
+}
+
+.card-grid {
+  display: grid;
+  gap: var(--space-16);
+}
+
+.grid-2 { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+.grid-3 { grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); }
+.grid-4 { grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
+
+.feature-card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-card-border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-20);
+  text-align: center;
+  transition: transform var(--duration-normal), box-shadow var(--duration-normal);
+}
+
+.feature-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+.feature-icon {
+  font-size: 32px;
+  margin-bottom: var(--space-12);
+}
+
+.crisis-card {
+  background: linear-gradient(135deg, #ff6b6b, #ff8e8e);
+  color: white;
+  border: none;
+}
+
+.solution-card {
+  background: linear-gradient(135deg, var(--color-teal-500), var(--color-teal-300));
+  color: white;
+  border: none;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: var(--space-16) 0;
+}
+
+.table th,
+.table td {
+  padding: var(--space-12) var(--space-16);
+  text-align: left;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.table th {
+  background: var(--color-secondary);
+  font-weight: var(--font-weight-semibold);
+}
+
+.table-striped tbody tr:nth-child(even) {
+  background: rgba(var(--color-teal-500-rgb), 0.05);
+}
+
+.chart-container {
+  position: relative;
+  height: 300px;
+  margin: var(--space-16) 0;
+}
+
+.progress-bar {
+  width: 100%;
+  height: 24px;
+  background: var(--color-secondary);
+  border-radius: var(--radius-full);
+  overflow: hidden;
+  margin: var(--space-8) 0;
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--color-primary), var(--color-teal-300));
+  border-radius: var(--radius-full);
+  transition: width var(--duration-normal);
+}
+
+.metric-card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-card-border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-20);
+  text-align: center;
+}
+
+.metric-value {
+  font-size: 28px;
+  font-weight: var(--font-weight-bold);
+  color: var(--color-primary);
+  margin-bottom: var(--space-8);
+}
+
+.metric-label {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+}
+
+.improvement {
+  color: var(--color-success);
+  font-weight: var(--font-weight-bold);
+}
+
+.timeline {
+  position: relative;
+  padding: var(--space-24) 0;
+}
+
+.timeline-item {
+  display: flex;
+  align-items: center;
+  margin-bottom: var(--space-20);
+  position: relative;
+}
+
+.timeline-marker {
+  width: 24px;
+  height: 24px;
+  background: var(--color-primary);
+  border-radius: 50%;
+  margin-right: var(--space-16);
+  flex-shrink: 0;
+}
+
+.timeline-content {
+  flex: 1;
+}
+
+.phase-card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-card-border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-16);
+}
+
+.phase-title {
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-primary);
+  margin-bottom: var(--space-8);
+}
+
+.phase-details {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+}
+
+.risk-low { background: linear-gradient(135deg, #10b981, #6ee7b7); }
+.risk-medium { background: linear-gradient(135deg, #f59e0b, #fbbf24); }
+.risk-high { background: linear-gradient(135deg, #ef4444, #f87171); }
+
+.partner-card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-card-border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-20);
+  text-align: center;
+  transition: transform var(--duration-normal);
+}
+
+.partner-card:hover {
+  transform: translateY(-2px);
+}
+
+.partner-type {
+  background: var(--color-primary);
+  color: white;
+  padding: var(--space-4) var(--space-8);
+  border-radius: var(--radius-sm);
+  font-size: var(--font-size-xs);
+  margin-bottom: var(--space-8);
+  display: inline-block;
+}
+
+.cta-section {
+  background: linear-gradient(135deg, var(--color-slate-900), var(--color-teal-700));
+  color: white;
+  padding: 80px 0;
+  text-align: center;
+}
+
+.cta-section h2 {
+  color: white;
+  margin-bottom: var(--space-24);
+}
+
+.cta-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: var(--space-24);
+  margin-top: 40px;
+}
+
+.cta-card {
+  background: rgba(255, 255, 255, 0.1);
+  padding: var(--space-24);
+  border-radius: var(--radius-lg);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.section-title {
+  text-align: center;
+  margin-bottom: var(--space-32);
+  font-size: var(--font-size-3xl);
+  color: var(--color-text);
+}
+
+.text-center { text-align: center; }
+.mb-16 { margin-bottom: var(--space-16); }
+.mb-24 { margin-bottom: var(--space-24); }
+.mt-16 { margin-top: var(--space-16); }
+
+/* Responsive */
+@media (max-width: 768px) {
+  .hero h1 { font-size: 36px; }
+  .container { padding: 0 var(--space-16); }
+  .stats-grid { grid-template-columns: 1fr; }
+  .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+}
+
+/* Print styles */
+@media print {
+  .hero { break-inside: avoid; }
+  .section { break-inside: avoid; }
+  .card { break-inside: avoid; }
+}
+    </style>
+</head>
+<body>
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h1>🌊 AquaGrid Resilience Initiative</h1>
+            <p class="subtitle">Climate-Resilient Water for Coastal Bangladesh | SDG 6 Challenge Submission</p>
+            
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-number">250,000+</div>
+                    <div class="stat-label">👥 Beneficiaries (5 Years)</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">94.5%</div>
+                    <div class="stat-label">💧 Water Quality Improvement</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">৳2.5 Cr</div>
+                    <div class="stat-label">💰 Funding Goal</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">90+</div>
+                    <div class="stat-label">⏰ Minutes Women's Time Saved Daily</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Problem Statement Section -->
+    <section class="section">
+        <div class="container">
+            <h2 class="section-title">🚨 The Crisis: Coastal Bangladesh Water Emergency</h2>
+            
+            <div class="card-grid grid-3">
+                <div class="feature-card crisis-card">
+                    <div class="feature-icon">👥</div>
+                    <h4>20 Million People</h4>
+                    <p>Coastal residents affected by water crisis</p>
+                </div>
+                <div class="feature-card crisis-card">
+                    <div class="feature-icon">💧</div>
+                    <h4>45% Safe Water Access</h4>
+                    <p>Only 45% have access to safe drinking water</p>
+                </div>
+                <div class="feature-card crisis-card">
+                    <div class="feature-icon">🧂</div>
+                    <h4>Up to 40 ppt Salinity</h4>
+                    <p>Seawater-level contamination in wells</p>
+                </div>
+                <div class="feature-card crisis-card">
+                    <div class="feature-icon">⏱️</div>
+                    <h4>90-110 Minutes Daily</h4>
+                    <p>Time spent collecting water</p>
+                </div>
+                <div class="feature-card crisis-card">
+                    <div class="feature-icon">🦠</div>
+                    <h4>High Disease Burden</h4>
+                    <p>Waterborne illness widespread</p>
+                </div>
+                <div class="feature-card crisis-card">
+                    <div class="feature-icon">🌊</div>
+                    <h4>Extreme Vulnerability</h4>
+                    <p>Climate change impact severe</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Solution Highlights Section -->
+    <section class="section">
+        <div class="container">
+            <h2 class="section-title">✨ AquaGrid Solution: 8 Revolutionary Features</h2>
+            
+            <div class="card-grid grid-4">
+                <div class="feature-card solution-card">
+                    <div class="feature-icon">🏗️</div>
+                    <h4>Elevated 1.5m Design</h4>
+                    <p>Flood-proof infrastructure withstands monsoon flooding</p>
+                </div>
+                <div class="feature-card solution-card">
+                    <div class="feature-icon">🔬</div>
+                    <h4>Multi-Stage Filtration</h4>
+                    <p>Sand → Ceramic → UV → RO purification process</p>
+                </div>
+                <div class="feature-card solution-card">
+                    <div class="feature-icon">☀️</div>
+                    <h4>500W Solar Power</h4>
+                    <p>Solar panels + 200Ah battery for 24/7 operation</p>
+                </div>
+                <div class="feature-card solution-card">
+                    <div class="feature-icon">📡</div>
+                    <h4>8 IoT Sensors</h4>
+                    <p>Real-time water quality monitoring &amp; alerts</p>
+                </div>
+                <div class="feature-card solution-card">
+                    <div class="feature-icon">📱</div>
+                    <h4>PAYGO Interface</h4>
+                    <p>Mobile payment system for affordable access</p>
+                </div>
+                <div class="feature-card solution-card">
+                    <div class="feature-icon">🎋</div>
+                    <h4>Sustainable Materials</h4>
+                    <p>Bamboo composite + recycled plastic construction</p>
+                </div>
+                <div class="feature-card solution-card">
+                    <div class="feature-icon">🏛️</div>
+                    <h4>Community Pavilion</h4>
+                    <p>Dual-purpose as gathering space for social activities</p>
+                </div>
+                <div class="feature-card solution-card">
+                    <div class="feature-icon">👩‍💼</div>
+                    <h4>Women-Led Management</h4>
+                    <p>Community cooperative ownership and operation</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Business Model Section -->
+    <section class="section">
+        <div class="container">
+            <h2 class="section-title">📊 Financially Sustainable Business Model</h2>
+            
+            <div class="card-grid grid-3">
+                <div class="card">
+                    <h3 class="mb-16">💰 Investment (CapEx)</h3>
+                    <div class="metric-card mb-16">
+                        <div class="metric-value">৳2,80,000</div>
+                        <div class="metric-label">Total per Kiosk</div>
+                    </div>
+                    <div style="margin-bottom: 12px;"><strong>Materials:</strong> ৳1,80,000 (64%)</div>
+                    <div style="margin-bottom: 12px;"><strong>Solar System:</strong> ৳40,000 (14%)</div>
+                    <div style="margin-bottom: 12px;"><strong>IoT &amp; PAYGO:</strong> ৳35,000 (13%)</div>
+                    <div style="margin-bottom: 12px;"><strong>Installation:</strong> ৳25,000 (9%)</div>
+                </div>
+                
+                <div class="card">
+                    <h3 class="mb-16">📈 Annual Operations</h3>
+                    <div class="metric-card mb-16">
+                        <div class="metric-value">৳16,90,000</div>
+                        <div class="metric-label">Total Revenue</div>
+                    </div>
+                    <div style="margin-bottom: 12px;"><strong>Operating Costs:</strong> ৳95,000</div>
+                    <div style="margin-bottom: 12px;"><strong>Net Profit:</strong> ৳15,95,000</div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 94%;"></div>
+                    </div>
+                    <div style="font-size: 12px; text-align: center; margin-top: 8px;">94% Profit Margin</div>
+                </div>
+                
+                <div class="card">
+                    <h3 class="mb-16">🎯 Unit Economics</h3>
+                    <div class="metric-card mb-16">
+                        <div class="metric-value">40-60%</div>
+                        <div class="metric-label">Profit Margin Year 1</div>
+                    </div>
+                    <div style="margin-bottom: 12px;"><strong>Payback Period:</strong> 3-4.5 Years</div>
+                    <div style="margin-bottom: 12px;"><strong>System Lifespan:</strong> 15 Years</div>
+                    <div style="margin-bottom: 12px;"><strong>Year 5 Margin:</strong> 60-65%</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Revenue Streams Visualization -->
+    <section class="section">
+        <div class="container">
+            <h2 class="section-title">💹 Multiple Revenue Streams Ensure Sustainability</h2>
+            
+            <div class="card">
+                <h3 class="mb-24">Annual Revenue per Kiosk: ৳16,90,000</h3>
+                
+                <div style="margin-bottom: 16px;">
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+                        <span><strong>Water Sales (PAYGO)</strong></span>
+                        <span><strong>৳14,40,000 (85%)</strong></span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 85%; background: linear-gradient(90deg, #0077BE, #00A8E8);"></div>
+                    </div>
+                </div>
+                
+                <div style="margin-bottom: 16px;">
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+                        <span>Training &amp; Maintenance</span>
+                        <span>৳1,25,000 (7%)</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 7%; background: linear-gradient(90deg, #00C9A7, #84D2C5);"></div>
+                    </div>
+                </div>
+                
+                <div style="margin-bottom: 16px;">
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+                        <span>IoT Monitoring</span>
+                        <span>৳90,000 (5%)</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 5%; background: linear-gradient(90deg, #10b981, #6ee7b7);"></div>
+                    </div>
+                </div>
+                
+                <div style="margin-bottom: 16px;">
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+                        <span>Carbon Credits</span>
+                        <span>৳35,000 (3%)</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 3%; background: linear-gradient(90deg, #84cc16, #a3e635);"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5-Year Financial Projections -->
+    <section class="section">
+        <div class="container">
+            <h2 class="section-title">📈 Path to Profitability &amp; Scale</h2>
+            
+            <div class="card">
+                <canvas id="financialChart" width="800" height="400"></canvas>
+                
+                <div class="card-grid grid-4 mt-16">
+                    <div class="metric-card">
+                        <div class="metric-value">12 → 500</div>
+                        <div class="metric-label">Units Deployed</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-value">৳1.8 → ৳95 Cr</div>
+                        <div class="metric-label">Revenue Growth</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-value">Year 3</div>
+                        <div class="metric-label">⭐ Break-Even Point</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-value">৳28 Cr</div>
+                        <div class="metric-label">Year 5 Cumulative Profit</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Water Quality Impact Table -->
+    <section class="section">
+        <div class="container">
+            <h2 class="section-title">🧪 Water Quality Transformation: Before vs After</h2>
+            
+            <div class="card">
+                <table class="table table-striped">
+                    <thead>
+                        <tr>
+                            <th>Parameter</th>
+                            <th>Well Water (Before)</th>
+                            <th>AquaGrid (After)</th>
+                            <th>WHO Standard</th>
+                            <th>Improvement</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>TDS (ppm)</strong></td>
+                            <td style="color: #ef4444;">2,200</td>
+                            <td style="color: #10b981;">120</td>
+                            <td>500</td>
+                            <td><span class="improvement">94.5% ↓</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>pH</strong></td>
+                            <td style="color: #ef4444;">7.8</td>
+                            <td style="color: #10b981;">7.2</td>
+                            <td>7.5</td>
+                            <td><span class="improvement">92% ↓</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Salinity (ppt)</strong></td>
+                            <td style="color: #ef4444;">8.5</td>
+                            <td style="color: #10b981;">0.1</td>
+                            <td>1.0</td>
+                            <td><span class="improvement">98.8% ↓</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Bacteria (CFU/100ml)</strong></td>
+                            <td style="color: #ef4444;">850</td>
+                            <td style="color: #10b981;">0</td>
+                            <td>0</td>
+                            <td><span class="improvement">100% ↓</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Turbidity (NTU)</strong></td>
+                            <td style="color: #ef4444;">25</td>
+                            <td style="color: #10b981;">0.5</td>
+                            <td>5</td>
+                            <td><span class="improvement">98% ↓</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Iron (mg/L)</strong></td>
+                            <td style="color: #ef4444;">4.2</td>
+                            <td style="color: #10b981;">0.05</td>
+                            <td>0.3</td>
+                            <td><span class="improvement">98.8% ↓</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- Geographic Deployment Strategy -->
+    <section class="section">
+        <div class="container">
+            <h2 class="section-title">🗺️ Geographic Deployment Strategy: 7 Priority Districts</h2>
+            
+            <div class="card">
+                <table class="table table-striped">
+                    <thead>
+                        <tr>
+                            <th>District</th>
+                            <th>Priority Score</th>
+                            <th>Population Affected</th>
+                            <th>Salinity (ppt)</th>
+                            <th>Safe Water Access</th>
+                            <th>Phase 1 Units</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Satkhira</strong></td>
+                            <td><span style="background: #ef4444; color: white; padding: 4px 8px; border-radius: 4px;">10/10</span></td>
+                            <td>2.8M</td>
+                            <td>12.5</td>
+                            <td>32%</td>
+                            <td>3</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Khulna</strong></td>
+                            <td><span style="background: #f97316; color: white; padding: 4px 8px; border-radius: 4px;">9.5/10</span></td>
+                            <td>3.2M</td>
+                            <td>8.3</td>
+                            <td>38%</td>
+                            <td>4</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Bagerhat</strong></td>
+                            <td><span style="background: #f59e0b; color: white; padding: 4px 8px; border-radius: 4px;">9/10</span></td>
+                            <td>2.1M</td>
+                            <td>10.2</td>
+                            <td>35%</td>
+                            <td>2</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Bhola</strong></td>
+                            <td><span style="background: #eab308; color: white; padding: 4px 8px; border-radius: 4px;">8.5/10</span></td>
+                            <td>2.4M</td>
+                            <td>9.1</td>
+                            <td>30%</td>
+                            <td>2</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Pirojpur</strong></td>
+                            <td><span style="background: #84cc16; color: white; padding: 4px 8px; border-radius: 4px;">8/10</span></td>
+                            <td>1.5M</td>
+                            <td>6.8</td>
+                            <td>42%</td>
+                            <td>1</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- SDG Alignment Scorecard -->
+    <section class="section">
+        <div class="container">
+            <h2 class="section-title">🎯 Comprehensive SDG Impact Alignment</h2>
+            
+            <div class="card">
+                <div style="margin-bottom: 24px;">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+                        <span><strong>SDG 6.1 - Safe Drinking Water</strong> <span style="background: #1e40af; color: white; padding: 2px 6px; border-radius: 4px; font-size: 10px;">PRIMARY</span></span>
+                        <span><strong>95%</strong></span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 95%; background: linear-gradient(90deg, #1e40af, #3b82f6);"></div>
+                    </div>
+                </div>
+                
+                <div style="margin-bottom: 24px;">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+                        <span><strong>SDG 6.3 - Water Quality</strong> <span style="background: #1e40af; color: white; padding: 2px 6px; border-radius: 4px; font-size: 10px;">PRIMARY</span></span>
+                        <span><strong>98%</strong></span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 98%; background: linear-gradient(90deg, #1e40af, #3b82f6);"></div>
+                    </div>
+                </div>
+                
+                <div style="margin-bottom: 24px;">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+                        <span><strong>SDG 5 - Gender Equality</strong> <span style="background: #1e40af; color: white; padding: 2px 6px; border-radius: 4px; font-size: 10px;">PRIMARY</span></span>
+                        <span><strong>90%</strong></span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 90%; background: linear-gradient(90deg, #1e40af, #3b82f6);"></div>
+                    </div>
+                </div>
+                
+                <div style="margin-bottom: 24px;">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+                        <span><strong>SDG 13 - Climate Action</strong> <span style="background: #1e40af; color: white; padding: 2px 6px; border-radius: 4px; font-size: 10px;">PRIMARY</span></span>
+                        <span><strong>92%</strong></span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 92%; background: linear-gradient(90deg, #1e40af, #3b82f6);"></div>
+                    </div>
+                </div>
+                
+                <div style="margin-bottom: 24px;">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+                        <span><strong>SDG 6.4 - Efficient Water Use</strong> <span style="background: #64748b; color: white; padding: 2px 6px; border-radius: 4px; font-size: 10px;">SECONDARY</span></span>
+                        <span><strong>85%</strong></span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 85%; background: linear-gradient(90deg, #64748b, #94a3b8);"></div>
+                    </div>
+                </div>
+                
+                <div style="margin-bottom: 24px;">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+                        <span><strong>SDG 6.2 - Sanitation &amp; Hygiene</strong> <span style="background: #64748b; color: white; padding: 2px 6px; border-radius: 4px; font-size: 10px;">SECONDARY</span></span>
+                        <span><strong>75%</strong></span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 75%; background: linear-gradient(90deg, #64748b, #94a3b8);"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Deployment Roadmap Timeline -->
+    <section class="section">
+        <div class="container">
+            <h2 class="section-title">🚀 5-Year Deployment Roadmap</h2>
+            
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-marker"></div>
+                    <div class="timeline-content">
+                        <div class="phase-card">
+                            <div class="phase-title">📍 PHASE 1: PILOT (Months 1-12)</div>
+                            <div class="phase-details">
+                                <strong>2 districts • 12 kiosks • 6,000 beneficiaries</strong><br>
+                                Investment: ৳4.0 Crore | Focus: Proof of concept &amp; refinement
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="timeline-item">
+                    <div class="timeline-marker"></div>
+                    <div class="timeline-content">
+                        <div class="phase-card">
+                            <div class="phase-title">🌱 PHASE 2: REGIONAL EXPANSION (Months 13-24)</div>
+                            <div class="phase-details">
+                                <strong>5 districts • 50 kiosks • 25,000 beneficiaries</strong><br>
+                                Investment: ৳5.6 Crore | Focus: Scaling operations &amp; partnerships
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="timeline-item">
+                    <div class="timeline-marker" style="background: #10b981;"></div>
+                    <div class="timeline-content">
+                        <div class="phase-card" style="border: 2px solid #10b981;">
+                            <div class="phase-title">⭐ PHASE 3: NATIONAL SCALE (Months 25-36) - BREAK-EVEN</div>
+                            <div class="phase-details">
+                                <strong>12 districts • 150 kiosks • 75,000 beneficiaries</strong><br>
+                                Investment: ৳10.0 Crore | Focus: Financial sustainability achieved
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="timeline-item">
+                    <div class="timeline-marker"></div>
+                    <div class="timeline-content">
+                        <div class="phase-card">
+                            <div class="phase-title">🏢 PHASE 4: FRANCHISE LAUNCH (Months 37-48)</div>
+                            <div class="phase-details">
+                                <strong>18 districts • 300 kiosks • 150,000 beneficiaries</strong><br>
+                                Investment: ৳15.0 Crore | Focus: Franchise model rollout
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="timeline-item">
+                    <div class="timeline-marker"></div>
+                    <div class="timeline-content">
+                        <div class="phase-card">
+                            <div class="phase-title">🌍 PHASE 5: EXPORT MODEL (Months 49-60)</div>
+                            <div class="phase-details">
+                                <strong>25 districts • 500 kiosks • 250,000 beneficiaries</strong><br>
+                                Investment: ৳20.0 Crore | Focus: Regional expansion beyond Bangladesh
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Impact Metrics Dashboard -->
+    <section class="section">
+        <div class="container">
+            <h2 class="section-title">📊 Social &amp; Environmental Impact Metrics</h2>
+            
+            <div class="card-grid grid-3">
+                <div class="metric-card">
+                    <div class="metric-value">1.2 → 1.5 hrs/day</div>
+                    <div class="metric-label">👩 Women's Time Saved</div>
+                    <div style="margin-top: 8px; color: #10b981; font-size: 12px;">↗️ 25% improvement by Year 5</div>
+                </div>
+                
+                <div class="metric-card">
+                    <div class="metric-value">35% → 65%</div>
+                    <div class="metric-label">🏥 Disease Reduction</div>
+                    <div style="margin-top: 8px; color: #10b981; font-size: 12px;">↗️ 86% relative improvement</div>
+                </div>
+                
+                <div class="metric-card">
+                    <div class="metric-value">2.5 → 3.0 tons/yr</div>
+                    <div class="metric-label">🌱 CO₂ Avoided per Kiosk</div>
+                    <div style="margin-top: 8px; color: #10b981; font-size: 12px;">↗️ 20% efficiency gain</div>
+                </div>
+                
+                <div class="metric-card">
+                    <div class="metric-value">3 → 3.5 jobs</div>
+                    <div class="metric-label">💼 Jobs Created per Kiosk</div>
+                    <div style="margin-top: 8px; color: #10b981; font-size: 12px;">↗️ Sustainable employment</div>
+                </div>
+                
+                <div class="metric-card">
+                    <div class="metric-value">৳180 → ৳250/mo</div>
+                    <div class="metric-label">💰 Household Savings</div>
+                    <div style="margin-top: 8px; color: #10b981; font-size: 12px;">↗️ 39% cost reduction</div>
+                </div>
+                
+                <div class="metric-card">
+                    <div class="metric-value">85% → 92%</div>
+                    <div class="metric-label">🧪 TDS Reduction Rate</div>
+                    <div style="margin-top: 8px; color: #10b981; font-size: 12px;">↗️ Technology optimization</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Competitive Comparison Matrix -->
+    <section class="section">
+        <div class="container">
+            <h2 class="section-title">🏆 Why AquaGrid Wins: Competitive Analysis</h2>
+            
+            <div class="card">
+                <table class="table table-striped">
+                    <thead>
+                        <tr>
+                            <th>Solution</th>
+                            <th>Cost/Liter (BDT)</th>
+                            <th>Quality (0-10)</th>
+                            <th>Climate Resilience</th>
+                            <th>Community Ownership</th>
+                            <th>Scalability</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr style="background: linear-gradient(135deg, rgba(16, 185, 129, 0.1), rgba(110, 231, 183, 0.1)); border: 2px solid #10b981;">
+                            <td><strong>🌊 AquaGrid</strong></td>
+                            <td><strong style="color: #10b981;">1.5</strong></td>
+                            <td><strong style="color: #10b981;">9.5</strong></td>
+                            <td><strong style="color: #10b981;">9.5</strong></td>
+                            <td><strong style="color: #10b981;">9.0</strong></td>
+                            <td><strong style="color: #10b981;">9.0</strong></td>
+                        </tr>
+                        <tr>
+                            <td>🍶 Bottled Water</td>
+                            <td style="color: #ef4444;">4.0</td>
+                            <td>8.0</td>
+                            <td style="color: #ef4444;">3.0</td>
+                            <td style="color: #ef4444;">0.0</td>
+                            <td>6.0</td>
+                        </tr>
+                        <tr>
+                            <td>🏢 Government Piped</td>
+                            <td style="color: #10b981;">0.8</td>
+                            <td>7.0</td>
+                            <td style="color: #f59e0b;">4.0</td>
+                            <td>5.0</td>
+                            <td style="color: #ef4444;">3.0</td>
+                        </tr>
+                        <tr>
+                            <td>🕳️ Traditional Wells</td>
+                            <td style="color: #10b981;">0.0</td>
+                            <td style="color: #ef4444;">2.0</td>
+                            <td style="color: #ef4444;">1.0</td>
+                            <td>8.0</td>
+                            <td>5.0</td>
+                        </tr>
+                        <tr>
+                            <td>🏞️ Pond Sand Filter</td>
+                            <td style="color: #10b981;">0.5</td>
+                            <td>5.0</td>
+                            <td style="color: #f59e0b;">3.5</td>
+                            <td>7.0</td>
+                            <td style="color: #f59e0b;">4.0</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- Key Partnerships Section -->
+    <section class="section">
+        <div class="container">
+            <h2 class="section-title">🤝 Strategic Partnerships for Scale</h2>
+            
+            <div class="card-grid grid-3">
+                <div class="partner-card">
+                    <div class="partner-type">Development NGO</div>
+                    <h4>🏢 BRAC</h4>
+                    <p>Field Implementation &amp; Community Mobilization</p>
+                </div>
+                
+                <div class="partner-card">
+                    <div class="partner-type">WASH Expert</div>
+                    <h4>💧 WaterAid Bangladesh</h4>
+                    <p>Technical Standards &amp; Advocacy</p>
+                </div>
+                
+                <div class="partner-card">
+                    <div class="partner-type">Academic Partner</div>
+                    <h4>🎓 BUET</h4>
+                    <p>R&amp;D Validation &amp; Technology Testing</p>
+                </div>
+                
+                <div class="partner-card">
+                    <div class="partner-type">Microfinance</div>
+                    <h4>🏦 Grameen Bank</h4>
+                    <p>Community Operator Financing</p>
+                </div>
+                
+                <div class="partner-card">
+                    <div class="partner-type">Government</div>
+                    <h4>🏛️ Ministry of Water Resources</h4>
+                    <p>Policy Integration &amp; Procurement</p>
+                </div>
+                
+                <div class="partner-card">
+                    <div class="partner-type">UN Agency</div>
+                    <h4>🌍 UNDP Bangladesh</h4>
+                    <p>National Scaling &amp; Climate Funding</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Technology Stack Breakdown -->
+    <section class="section">
+        <div class="container">
+            <h2 class="section-title">⚙️ Innovative Technology Components</h2>
+            
+            <div class="card">
+                <table class="table table-striped">
+                    <thead>
+                        <tr>
+                            <th>Component</th>
+                            <th>Investment (BDT)</th>
+                            <th>Innovation Score</th>
+                            <th>Key Features</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>🔬 Multi-stage Filtration</strong></td>
+                            <td>৳85,000</td>
+                            <td><span style="background: #10b981; color: white; padding: 2px 8px; border-radius: 4px;">9/10</span></td>
+                            <td>Sand → Ceramic → UV → RO purification</td>
+                        </tr>
+                        <tr>
+                            <td><strong>☀️ Solar Power System</strong></td>
+                            <td>৳40,000</td>
+                            <td><span style="background: #059669; color: white; padding: 2px 8px; border-radius: 4px;">8/10</span></td>
+                            <td>500W panels + 200Ah battery storage</td>
+                        </tr>
+                        <tr>
+                            <td><strong>📡 IoT Water Sensors</strong></td>
+                            <td>৳35,000</td>
+                            <td><span style="background: #10b981; color: white; padding: 2px 8px; border-radius: 4px;">9/10</span></td>
+                            <td>8 sensors for real-time quality monitoring</td>
+                        </tr>
+                        <tr>
+                            <td><strong>📱 PAYGO Interface</strong></td>
+                            <td>৳15,000</td>
+                            <td><span style="background: #0891b2; color: white; padding: 2px 8px; border-radius: 4px;">10/10</span></td>
+                            <td>Mobile payment &amp; water dispensing</td>
+                        </tr>
+                        <tr>
+                            <td><strong>🎋 Bamboo Structure</strong></td>
+                            <td>৳60,000</td>
+                            <td><span style="background: #059669; color: white; padding: 2px 8px; border-radius: 4px;">8/10</span></td>
+                            <td>Sustainable composite construction</td>
+                        </tr>
+                        <tr>
+                            <td><strong>🏗️ Elevated Foundation</strong></td>
+                            <td>৳25,000</td>
+                            <td><span style="background: #10b981; color: white; padding: 2px 8px; border-radius: 4px;">9/10</span></td>
+                            <td>1.5m flood-resistant design</td>
+                        </tr>
+                    </tbody>
+                </table>
+                
+                <div class="metric-card mt-16">
+                    <div class="metric-value">৳2,80,000</div>
+                    <div class="metric-label">Total Technology Investment per Kiosk</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Funding Allocation -->
+    <section class="section">
+        <div class="container">
+            <h2 class="section-title">💰 Blended Finance Model: Funding Sources</h2>
+            
+            <div class="card">
+                <canvas id="fundingChart" width="600" height="400"></canvas>
+                
+                <div class="card-grid grid-4 mt-16">
+                    <div class="metric-card">
+                        <div class="metric-value">৳17.5 Cr (35%)</div>
+                        <div class="metric-label">🏦 Development Bank Loans</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-value">৳10 Cr (20%)</div>
+                        <div class="metric-label">💳 User Revenue (PAYGO)</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-value">৳8 Cr (16%)</div>
+                        <div class="metric-label">📈 Impact Investment</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-value">৳6 Cr (12%)</div>
+                        <div class="metric-label">🏛️ Government Climate Budget</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Risk Assessment Matrix -->
+    <section class="section">
+        <div class="container">
+            <h2 class="section-title">⚠️ Risk Mitigation Strategy</h2>
+            
+            <div class="card-grid grid-2">
+                <div class="card risk-low">
+                    <h4 style="color: white;">💳 Payment Default Risk</h4>
+                    <p style="color: white;"><strong>Probability:</strong> 15% | <strong>Impact:</strong> 7/10</p>
+                    <p style="color: white;"><strong>Mitigation:</strong> 85% mitigated through mobile money integration &amp; microfinance guarantees</p>
+                </div>
+                
+                <div class="card risk-low">
+                    <h4 style="color: white;">⚙️ Technology Failure Risk</h4>
+                    <p style="color: white;"><strong>Probability:</strong> 10% | <strong>Impact:</strong> 9/10</p>
+                    <p style="color: white;"><strong>Mitigation:</strong> 90% mitigated through redundant systems &amp; local technician training</p>
+                </div>
+                
+                <div class="card risk-medium">
+                    <h4 style="color: white;">🌊 Climate Disruption Risk</h4>
+                    <p style="color: white;"><strong>Probability:</strong> 25% | <strong>Impact:</strong> 8/10</p>
+                    <p style="color: white;"><strong>Mitigation:</strong> 80% mitigated through elevated design &amp; storm-resistant construction</p>
+                </div>
+                
+                <div class="card risk-low">
+                    <h4 style="color: white;">🏪 Market Competition Risk</h4>
+                    <p style="color: white;"><strong>Probability:</strong> 20% | <strong>Impact:</strong> 6/10</p>
+                    <p style="color: white;"><strong>Mitigation:</strong> 75% mitigated through unique technology &amp; community ownership model</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Prize Money Utilization -->
+    <section class="section">
+        <div class="container">
+            <h2 class="section-title">🏆 BDT 100,000 Prize Money Strategy</h2>
+            
+            <div class="card-grid grid-3">
+                <div class="card">
+                    <h4>📋 Legal Registration &amp; Partnerships</h4>
+                    <div class="metric-card mb-16">
+                        <div class="metric-value">৳50,000 (50%)</div>
+                        <div class="metric-label">Months 1-2</div>
+                    </div>
+                    <p>Establish legal entity, formalize NGO partnerships, create bankable documentation for institutional funding</p>
+                </div>
+                
+                <div class="card">
+                    <h4>📸 Proof-of-Concept Documentation</h4>
+                    <div class="metric-card mb-16">
+                        <div class="metric-value">৳30,000 (30%)</div>
+                        <div class="metric-label">Months 1-2</div>
+                    </div>
+                    <p>Professional photography, video production, water quality lab testing certificates for credibility</p>
+                </div>
+                
+                <div class="card">
+                    <h4>💼 Funding Preparation</h4>
+                    <div class="metric-card mb-16">
+                        <div class="metric-value">৳20,000 (20%)</div>
+                        <div class="metric-label">Months 3-6</div>
+                    </div>
+                    <p>Professional pitch deck, applications to major climate funds (UNDP, Green Climate Fund, KfW)</p>
+                </div>
+            </div>
+            
+            <div class="card mt-16" style="background: linear-gradient(135deg, #10b981, #6ee7b7); color: white;">
+                <h3 style="color: white; text-align: center; margin-bottom: 16px;">🎯 Expected Outcome</h3>
+                <p style="text-align: center; font-size: 18px; margin: 0;">This initial prize capital positions us to access <strong>৳20-50 Crore in institutional funding within 6-12 months</strong>, accelerating our pilot from 12 to 50 units and serving 25,000+ people.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Call-to-Action Section -->
+    <section class="cta-section">
+        <div class="container">
+            <h2>🌟 Join Us in Transforming Coastal Bangladesh</h2>
+            <p style="font-size: 20px; margin-bottom: 32px;">With your support, AquaGrid will serve 250,000+ people with safe, affordable, climate-resilient water</p>
+            
+            <div class="cta-grid">
+                <div class="cta-card">
+                    <h3>💧 90% Safe Water Access</h3>
+                    <p>in Target Areas</p>
+                </div>
+                <div class="cta-card">
+                    <h3>👩‍💼 Women Empowered</h3>
+                    <p>Communities Transformed</p>
+                </div>
+                <div class="cta-card">
+                    <h3>♻️ Financially Sustainable</h3>
+                    <p>Beyond Donor Cycles</p>
+                </div>
+            </div>
+            
+            <div style="text-align: center; margin-top: 40px;">
+                <h3 style="color: white; margin-bottom: 16px;">🏆 Ready to Win the SDG 6 Challenge</h3>
+                <p style="font-size: 18px; opacity: 0.9;">AquaGrid represents the future of sustainable water access - technically sophisticated, financially viable, and socially transformative.</p>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // Financial Projections Chart
+        const financialCanvas = document.getElementById('financialChart');
+        if (financialCanvas) {
+            const ctx = financialCanvas.getContext('2d');
+            const width = financialCanvas.width;
+            const height = financialCanvas.height;
+            
+            // Clear canvas
+            ctx.clearRect(0, 0, width, height);
+            
+            // Data
+            const years = ['Year 1', 'Year 2', 'Year 3', 'Year 4', 'Year 5'];
+            const units = [12, 50, 150, 300, 500];
+            const revenue = [1.8, 8, 25, 55, 95];
+            const profit = [-2.2, -3.8, 2, 10, 28];
+            
+            // Chart dimensions
+            const margin = { top: 40, right: 60, bottom: 60, left: 80 };
+            const chartWidth = width - margin.left - margin.right;
+            const chartHeight = height - margin.top - margin.bottom;
+            
+            // Scales
+            const xScale = (i) => margin.left + (i * chartWidth / (years.length - 1));
+            const yScaleRevenue = (val) => margin.top + chartHeight - (val / 100 * chartHeight);
+            const yScaleProfit = (val) => margin.top + chartHeight/2 - (val / 60 * chartHeight/2);
+            
+            // Draw axes
+            ctx.strokeStyle = '#374151';
+            ctx.lineWidth = 1;
+            ctx.beginPath();
+            ctx.moveTo(margin.left, margin.top);
+            ctx.lineTo(margin.left, height - margin.bottom);
+            ctx.moveTo(margin.left, height - margin.bottom);
+            ctx.lineTo(width - margin.right, height - margin.bottom);
+            ctx.stroke();
+            
+            // Draw revenue bars
+            ctx.fillStyle = '#0ea5e9';
+            revenue.forEach((val, i) => {
+                const x = xScale(i) - 20;
+                const y = yScaleRevenue(val);
+                const barHeight = height - margin.bottom - y;
+                ctx.fillRect(x, y, 40, barHeight);
+            });
+            
+            // Draw profit line
+            ctx.strokeStyle = '#10b981';
+            ctx.lineWidth = 3;
+            ctx.beginPath();
+            profit.forEach((val, i) => {
+                const x = xScale(i);
+                const y = yScaleProfit(val);
+                if (i === 0) ctx.moveTo(x, y);
+                else ctx.lineTo(x, y);
+            });
+            ctx.stroke();
+            
+            // Draw profit points
+            ctx.fillStyle = '#10b981';
+            profit.forEach((val, i) => {
+                const x = xScale(i);
+                const y = yScaleProfit(val);
+                ctx.beginPath();
+                ctx.arc(x, y, 4, 0, 2 * Math.PI);
+                ctx.fill();
+            });
+            
+            // Draw break-even line
+            ctx.strokeStyle = '#ef4444';
+            ctx.lineWidth = 1;
+            ctx.setLineDash([5, 5]);
+            ctx.beginPath();
+            const breakEvenY = yScaleProfit(0);
+            ctx.moveTo(margin.left, breakEvenY);
+            ctx.lineTo(width - margin.right, breakEvenY);
+            ctx.stroke();
+            ctx.setLineDash([]);
+            
+            // Labels
+            ctx.fillStyle = '#374151';
+            ctx.font = '12px Arial';
+            ctx.textAlign = 'center';
+            
+            years.forEach((year, i) => {
+                const x = xScale(i);
+                ctx.fillText(year, x, height - margin.bottom + 20);
+            });
+            
+            // Legend
+            ctx.fillStyle = '#0ea5e9';
+            ctx.fillRect(width - 150, 20, 20, 15);
+            ctx.fillStyle = '#374151';
+            ctx.font = '12px Arial';
+            ctx.textAlign = 'left';
+            ctx.fillText('Revenue (BDT Cr)', width - 125, 32);
+            
+            ctx.strokeStyle = '#10b981';
+            ctx.lineWidth = 3;
+            ctx.beginPath();
+            ctx.moveTo(width - 150, 45);
+            ctx.lineTo(width - 130, 45);
+            ctx.stroke();
+            ctx.fillText('Cumulative Profit', width - 125, 50);
+        }
+        
+        // Funding Pie Chart
+        const fundingCanvas = document.getElementById('fundingChart');
+        if (fundingCanvas) {
+            const ctx = fundingCanvas.getContext('2d');
+            const width = fundingCanvas.width;
+            const height = fundingCanvas.height;
+            
+            // Clear canvas
+            ctx.clearRect(0, 0, width, height);
+            
+            // Data
+            const data = [
+                { label: 'Development Bank Loans', value: 35, color: '#1e40af' },
+                { label: 'User Revenue (PAYGO)', value: 20, color: '#0ea5e9' },
+                { label: 'Impact Investment', value: 16, color: '#10b981' },
+                { label: 'Government Climate', value: 12, color: '#84cc16' },
+                { label: 'Corporate CSR', value: 9, color: '#f59e0b' },
+                { label: 'Community Contribution', value: 5, color: '#ef4444' },
+                { label: 'Prizes & Grants', value: 3, color: '#8b5cf6' }
+            ];
+            
+            // Chart setup
+            const centerX = width / 2;
+            const centerY = height / 2;
+            const radius = Math.min(centerX, centerY) - 50;
+            
+            let currentAngle = -Math.PI / 2;
+            
+            data.forEach((slice, index) => {
+                const sliceAngle = (slice.value / 100) * 2 * Math.PI;
+                
+                // Draw slice
+                ctx.beginPath();
+                ctx.moveTo(centerX, centerY);
+                ctx.arc(centerX, centerY, radius, currentAngle, currentAngle + sliceAngle);
+                ctx.closePath();
+                ctx.fillStyle = slice.color;
+                ctx.fill();
+                
+                // Draw label
+                const labelAngle = currentAngle + sliceAngle / 2;
+                const labelX = centerX + Math.cos(labelAngle) * (radius + 30);
+                const labelY = centerY + Math.sin(labelAngle) * (radius + 30);
+                
+                ctx.fillStyle = '#374151';
+                ctx.font = '10px Arial';
+                ctx.textAlign = 'center';
+                ctx.fillText(`${slice.value}%`, labelX, labelY);
+                
+                currentAngle += sliceAngle;
+            });
+            
+            // Draw legend
+            data.forEach((item, index) => {
+                const y = 20 + index * 20;
+                ctx.fillStyle = item.color;
+                ctx.fillRect(20, y, 15, 15);
+                ctx.fillStyle = '#374151';
+                ctx.font = '11px Arial';
+                ctx.textAlign = 'left';
+                ctx.fillText(item.label, 40, y + 12);
+            });
+        }
+        
+        // Smooth scrolling for internal links
+        document.addEventListener('DOMContentLoaded', function() {
+            // Add smooth scrolling behavior
+            document.documentElement.style.scrollBehavior = 'smooth';
+            
+            // Animate progress bars on scroll
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const progressBars = entry.target.querySelectorAll('.progress-fill');
+                        progressBars.forEach(bar => {
+                            const width = bar.style.width;
+                            bar.style.width = '0%';
+                            setTimeout(() => {
+                                bar.style.width = width;
+                            }, 100);
+                        });
+                    }
+                });
+            }, observerOptions);
+            
+            // Observe sections with progress bars
+            document.querySelectorAll('.section').forEach(section => {
+                if (section.querySelector('.progress-fill')) {
+                    observer.observe(section);
+                }
+            });
+        });
+    </script>
+</body>
+</html>
